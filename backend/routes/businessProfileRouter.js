@@ -29,9 +29,9 @@ const upload = multer({storage});
 businessProfileRouter.post(
     "/",
     upload.fields([
-        {name: "logoName", maxCount:1},
-        {name: "stampName", maxCount:1},
-        {name: "signatureNameMeta", maxCount:1},
+        {name: "logo", maxCount:1},
+        {name: "stamp", maxCount:1},
+        {name: "signature", maxCount:1},
 
     ]),
     createBusinessProfile
@@ -41,9 +41,9 @@ businessProfileRouter.post(
 businessProfileRouter.put(
     "/:id",
     upload.fields([
-        {name: "logoName", maxCount:1},
-        {name: "stampName", maxCount:1},
-        {name: "signatureNameMeta", maxCount:1},
+        {name: "logo", maxCount:1},
+        {name: "stamp", maxCount:1},
+        {name: "signature", maxCount:1},
     ]),
     updateBusinessProfile
 );
