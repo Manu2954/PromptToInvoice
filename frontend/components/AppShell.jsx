@@ -263,12 +263,18 @@ const AppShell = ({ children }) => {
             </div>
           </div>
         </aside>
-        {/* mobile view */}
-        <div className={appShellStyles.mobileOverlay}>
-          <div
-            className={appShellStyles.mobileBackdrop}
-            onClick={() => setMobileOpen(false)}
-          />
+          {/* Mobile sidebar */}
+{mobileOpen && (
+  <div
+    className={appShellStyles.mobileOverlay}
+    role="dialog"
+    aria-modal="true"
+    aria-label="Mobile navigation"
+  >
+    <div
+      className={appShellStyles.mobileBackdrop}
+      onClick={() => setMobileOpen(false)}
+    />
           <div className={appShellStyles.mobileSidebar}>
             <div className={appShellStyles.mobileHeader}>
               <Link href='/' className={appShellStyles.mobileLogoLink}
@@ -349,7 +355,7 @@ const AppShell = ({ children }) => {
               </button>
             </div>
           </div>
-        </div>
+        </div>)}
         {/* )} */}
         {/* Main Content  Navbar*/}
         <div className='flex-1 min-w-0' style={{
