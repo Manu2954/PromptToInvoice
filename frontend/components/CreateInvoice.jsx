@@ -248,17 +248,25 @@ export default function CreateInvoice() {
     );
   }
 
-  function updateItem(idx, key, value) {
-    setItems((arr) => {
-      const copy = arr.slice();
-      const it = { ...(copy[idx] || {}) };
-      if (key === "description") it.description = value;
-      else it[key] = Number(value) || 0;
-      copy[idx] = it;
-      setInvoice((inv) => (inv ? { ...inv, items: copy } : inv));
-      return copy;
-    });
-  }
+function updateItem(idx, key, value) {
+  setItems((arr) => {
+    const copy = arr.slice();
+    const it = { ...(copy[idx] || {}) };
+
+    if (key === "description" || key === "unitPrice") {
+      // Preserve raw input while typing, including decimals and empty strings
+      it[key] = value;
+    } else {
+      it[key] = Number(value) || 0;
+    }
+
+    copy[idx] = it;
+    setInvoice((inv) => (inv ? { ...inv, items: copy } : inv));
+
+    return copy;
+  });
+}
+
   function addItem() {
     const it = { id: uid(), description: "", qty: 1, unitPrice: 0 };
     setItems((arr) => {
@@ -656,7 +664,11 @@ export default function CreateInvoice() {
         fromPhone: invoice.fromPhone || "",
         fromTaxId: invoice.fromTaxId || invoice.fromGst || "", // Support legacy GST field
         client: invoice.client || {},
-        items: items || [],
+        items: items.map((item) => ({
+          ...item,
+          qty: Number(item.qty) || 0,
+          unitPrice: Number(item.unitPrice) || 0,
+        })),
         currency: invoice.currency || "USD",
         status: invoice.status || "draft",
         taxPercent: Number(invoice.taxPercent ?? 18),
